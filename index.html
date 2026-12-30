@@ -10,7 +10,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 #intro{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:opacity 1.4s ease,visibility 0s 1.4s}
 #intro.out{opacity:0;visibility:hidden}
 #intro .lg{width:min(78vw,980px);opacity:0;filter:blur(16px);transform:scale(1.05);animation:in 4.6s cubic-bezier(.2,.6,.2,1) .6s forwards}
-#intro .ent{position:absolute;bottom:9vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);opacity:0;animation:fade 1.6s ease 4.6s forwards}
+#intro .ent{position:absolute;bottom:9vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);opacity:0;animation:fade 1.6s ease 1.2s forwards}
 @keyframes in{0%{opacity:0;filter:blur(16px);transform:scale(1.05)}55%{opacity:.4}100%{opacity:1;filter:blur(0);transform:scale(1)}}
 @keyframes fade{to{opacity:1}}
 /* home */
@@ -104,8 +104,8 @@ nav{display:flex;gap:10px;width:100%;margin:0;padding:0 clamp(10px,1.4vw,22px);a
 /* v9: B&W gallery home + cinematic intro */
 #intro .lg{animation:in2 5.2s cubic-bezier(.2,.6,.2,1) .5s forwards}
 @keyframes in2{0%{opacity:0;filter:grayscale(1) blur(18px);transform:scale(1.07)}45%{opacity:.8;filter:grayscale(1) blur(0);transform:scale(1.02)}70%{opacity:.9;filter:grayscale(1) blur(0)}100%{opacity:1;filter:grayscale(0) blur(0);transform:scale(1)}}
-#intro .tg{position:absolute;left:0;right:0;bottom:19vh;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;animation:fade 2s ease 4.2s forwards}
-#intro .tg i{display:block;width:0;height:1px;background:var(--gold);animation:ln 2.4s ease 4.2s forwards}@keyframes ln{to{width:min(220px,30vw)}}
+#intro .tg{position:absolute;left:0;right:0;bottom:19vh;display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;animation:fade 2s ease 2.4s forwards}
+#intro .tg i{display:block;width:0;height:1px;background:var(--gold);animation:ln 2.4s ease 2.4s forwards}@keyframes ln{to{width:min(220px,30vw)}}
 #intro .tg span{font-size:clamp(12px,1.1vw,15px);letter-spacing:.5em;text-transform:uppercase;color:#aeb4d0;padding-left:.5em}
 #intro .ent{bottom:7vh}
 #home{display:grid;grid-template-columns:minmax(260px,27%) 1fr;grid-template-rows:1fr;padding:0;background:radial-gradient(70% 80% at 18% 40%,rgba(48,56,150,.22),transparent 70%)}
@@ -132,15 +132,15 @@ nav{display:grid!important;grid-template-columns:1.15fr 1.15fr 1fr 1fr;grid-temp
 /* v10: intro from the original animation */
 #intro .lg{display:none}
 #intro .stage{position:relative;width:min(92vw,112vh);aspect-ratio:16/9;display:block}
-#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 46% 52% at 50% 50%,#000 30%,transparent 100%);transition:opacity 2s ease}
-#intro .lg2{position:absolute;left:22.917%;top:2.78%;width:56.25%;height:95.37%;opacity:0;transition:opacity 2s ease;filter:drop-shadow(0 0 40px rgba(160,170,255,.18))}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 46% 52% at 50% 50%,#000 30%,transparent 100%);transition:opacity 1.3s ease .45s}
+#intro .lg2{position:absolute;left:22.917%;top:2.78%;width:56.25%;height:95.37%;opacity:0;transition:opacity 1.2s ease;filter:drop-shadow(0 0 40px rgba(160,170,255,.18))}
 #intro.rev video{opacity:0}#intro.rev .lg2{opacity:.92}
 #intro .tg{bottom:12vh}
 .side .logo{filter:none;margin-left:0;max-width:300px}
 .bar .home{width:96px}
 .logo{mix-blend-mode:normal!important}
 </style></head><body>
-<div id="intro"><div class="stage"><video id="iv" muted playsinline preload="auto" src="assets/intro.mp4"></video><img class="lg2" src="assets/logo_new.png" alt="Sagar Art Enterprises"></div><div class="tg"><i></i><span>Timeless stories &middot; Since 1954</span></div><div class="ent">Enter</div></div></div>
+<div id="intro"><div class="stage"><video id="iv" muted playsinline preload="auto" src="assets/intro.mp4"></video><img class="lg2" src="assets/logo_new.png" alt="Sagar Art Enterprises"></div><div class="tg"><i></i><span>Timeless stories &middot; Since 1954</span></div><div class="ent">Skip</div></div></div>
 <main id="home">
  <aside class="side"><img class="logo" src="assets/logo_new.png" alt="Sagar Pictures Entertainment"><p class="tl">Timeless stories,<br><em>since 1954.</em></p><p class="ts">India’s most trusted media &amp; entertainment brand</p></aside>
  <nav>
@@ -190,9 +190,9 @@ var PH={"about": "https://cdn.prod.website-files.com/65f3e61c497c516db11f07e3/66
 function go(){if(done)return;done=true;I.classList.add('out');B.classList.add('on');setTimeout(function(){I.remove()},1600)}
 I.addEventListener('click',go);d.addEventListener('keydown',function(e){if(done&&e.key==='Escape')location.hash='';else go()});
 var q=location.hash;if(q==='#skip'||IDS.indexOf(q.slice(1))>-1){I.style.display='none';done=true;B.classList.add('on')}
-if(!done){var v=d.getElementById('iv');function rev(){I.classList.add('rev')}
- if(v){v.addEventListener('timeupdate',function(){if(v.currentTime>=8.1)rev()});v.addEventListener('ended',function(){rev();setTimeout(go,3800)});v.addEventListener('error',function(){rev();setTimeout(go,4500)});var pr=v.play();if(pr&&pr.catch)pr.catch(function(){rev();setTimeout(go,4500)})}
- setTimeout(rev,13000);setTimeout(go,20000)}
+if(!done){var v=d.getElementById('iv'),rv=false;function rev(){if(rv)return;rv=true;I.classList.add('rev');setTimeout(go,2700)}
+ if(v){v.addEventListener('loadedmetadata',function(){try{v.currentTime=1.5;v.playbackRate=1.8}catch(e){}});v.addEventListener('timeupdate',function(){if(v.currentTime>=8.5)rev()});v.addEventListener('ended',rev);v.addEventListener('error',rev);var li=new Image();li.src='assets/logo_new.png';if(li.decode)li.decode().catch(function(){});var pr=v.play();if(pr&&pr.catch)pr.catch(rev);try{v.playbackRate=1.8}catch(e){}}
+ setTimeout(rev,7000)}
 var origin=null;d.querySelectorAll('.f').forEach(function(a){a.addEventListener('click',function(){origin=a.querySelector('.fr').getBoundingClientRect()})});
 function route(){var id=location.hash.slice(1),k=IDS.indexOf(id);
  if(k<0){if(pg.classList.contains('open')){pg.style.clipPath='';pg.classList.remove('open');d.documentElement.style.overflow='';}return}
